@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Custom focus styles */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+}
+
+/* Editor styles */
+.editor-container {
+  @apply relative bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden;
+}
+
+.editor-textarea {
+  @apply w-full h-full min-h-[400px] p-6 resize-none border-0 focus:outline-none focus:ring-0;
+  @apply text-gray-900 placeholder-gray-500;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+/* Markdown preview styles */
+.markdown-preview {
+  @apply prose prose-sm max-w-none;
+  @apply prose-headings:text-gray-900 prose-headings:font-semibold;
+  @apply prose-p:text-gray-700 prose-p:leading-relaxed;
+  @apply prose-strong:text-gray-900 prose-strong:font-semibold;
+  @apply prose-em:text-gray-700 prose-em:italic;
+  @apply prose-code:text-blue-600 prose-code:bg-blue-50 prose-code:px-1 prose-code:py-0.5 prose-code:rounded;
+  @apply prose-pre:bg-gray-50 prose-pre:border prose-pre:border-gray-200;
+  @apply prose-blockquote:border-l-4 prose-blockquote:border-blue-500 prose-blockquote:pl-4;
+  @apply prose-ul:list-disc prose-ol:list-decimal;
+}
+
+/* Animation classes */
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Loading spinner */
+.spinner {
+  @apply animate-spin rounded-full border-2 border-gray-300 border-t-blue-600;
+}
+
+/* Suggestion card animations */
+.suggestion-card {
+  @apply transition-all duration-200 ease-in-out;
+}
+
+.suggestion-card:hover {
+  @apply transform -translate-y-1 shadow-lg;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg;
+  @apply transition-colors duration-200 focus-ring;
+}
+
+.btn-secondary {
+  @apply bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-lg;
+  @apply transition-colors duration-200 focus-ring;
+}
+
+.btn-danger {
+  @apply bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg;
+  @apply transition-colors duration-200 focus-ring;
+}
+
+/* Tooltip styles */
+.tooltip {
+  @apply absolute z-10 px-2 py-1 text-xs text-white bg-gray-900 rounded;
+  @apply opacity-0 pointer-events-none transition-opacity duration-200;
+}
+
+.tooltip.show {
+  @apply opacity-100;
+}
+
+/* Responsive design utilities */
+@media (max-width: 768px) {
+  .editor-textarea {
+    @apply min-h-[300px] p-4;
+  }
+  
+  .markdown-preview {
+    @apply prose-sm;
+  }
+}
+
+/* Dark mode support (if needed) */
+@media (prefers-color-scheme: dark) {
+  .dark-mode {
+    @apply bg-gray-900 text-white;
+  }
+  
+  .dark-mode .editor-container {
+    @apply bg-gray-800 border-gray-700;
+  }
+  
+  .dark-mode .editor-textarea {
+    @apply bg-gray-800 text-white placeholder-gray-400;
+  }
+} 
